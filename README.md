@@ -1,15 +1,17 @@
-# SHCB-1 智能家居主控板
+# SHCB-1 智能家居
 
-这个仓库用来放 **SHCB-1** 的硬件方案和后续固件。SHCB-1 是一块装在配电箱或弱电箱里的控制板，用来开关灯和其他小功率负载，并接本地按钮和传感器。
+16 路灯彼此离得远，而且网关要放进金属配电箱。继电器不集中焊在网关板上。系统是一块网关加 16 只无线继电器：
 
-主控已经定了：**乐鑫 ESP32-S3-WROOM-1-N8**。完整理由、电源、继电器、引脚和安全做法在 [hardware/shcb-1/DESIGN.md](hardware/shcb-1/DESIGN.md)。引脚以 [firmware/include/board_pins.h](firmware/include/board_pins.h) 为准。
+- **[SHCB-1 网关](hardware/shcb-1/DESIGN.md)** 放在金属箱里。主控是 **ESP32-S3-WROOM-1U-N8**，Zigbee 协调器是 **CC2652P**。两根天线都引出金属箱。它不接市电，也不带继电器。
+- **[SHCB-1R 无线继电器](hardware/shcb-1r/DESIGN.md)** 装在每一路灯的位置，那里有火线和零线。主控是 **ESP32-H2-MINI-1-H4S**，板上只有 1 路 10 A 继电器。做 16 块。
 
-## 已经定下来的
+远处的灯不需要直接看见网关。每只通电的 SHCB-1R 都是 Zigbee 路由器，会把信号转给下一只。这样不会往家里的 Wi-Fi 上增加 16 个设备。
 
-- 主控模组用 ESP32-S3-WROOM-1-N8（8 MB 闪存，工作温度到 85 °C）。
-- 板子放在配电箱或弱电箱，不放进 86 底盒。8 只继电器并排，底盒装不下。
-- 外部 12 V 供电。继电器用 5 V 线圈。只插 USB 时可以下载程序，继电器不会吸合。
-- 市电不在这块板上做 AC-DC。零线不进板。每路触点按 10 A、250 VAC 设计。
-- 按键在本地直接控制对应继电器，不依赖 Wi-Fi。
+远程先按 **Home Assistant** 接：Zigbee2MQTT 用 TCP 连到网关。同一只继电器一次只能加入一个 Zigbee 网络。改配米家时，要配到米家网关，不能同时挂在这块网关上。米家网关经常拒绝非小米设备；如果这 16 路一定要进米家 App，节点用米家自己的零火通断器，家里就只留一个 Zigbee 协调器。
 
-原理图等安装位置、路数和要接的设备定下来再画。
+引脚合同：
+
+- [firmware/include/gateway_pins.h](firmware/include/gateway_pins.h)
+- [firmware/include/relay_node_pins.h](firmware/include/relay_node_pins.h)
+
+默认每路灯位都能拿到火线和零线。开关底盒里如果没有零线，继电器放在灯位，不放进底盒。

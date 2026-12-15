@@ -1,0 +1,17 @@
+Designator,Quantity,Part,Function
+U1,1,ESP32-H2-MINI-1-H4S,Zigbee 路由器。金属盒改为 ESP32-H2-MINI-1U-H4S
+PSU1,1,HLK-5M05,隔离的 220 V 转 5 V。按手册加输入保护
+U2,1,AMS1117-3.3 或同等,5 V 转 3.3 V，给主控
+K1,1,SRD-05VDC-SL-C,5 V 线圈 10 A。正式板换爬电距离不小于 8 mm 的型号
+Q1,1,AO3400A,线圈低侧开关
+D1,1,SS14,线圈续流
+D2,1,1N4007,开关感应里与光耦 LED 反并
+OK1,1,EL817,墙上开关感应
+F1,1,1 A 250 V 保险丝,只保护 HLK 输入，灯电流不经过它
+MOV1,1,按 HLK-5M05 手册的压敏电阻,火线零线间
+R_SENSE,3,68 kΩ 1206,S1 感应串联分压
+J1,1,5.08 mm 螺钉端子,L_IN N_IN L_OUT N_OUT S1
+SW_JOIN,1,轻触开关,GPIO11 入网
+LED_ST,1,LED + 1 kΩ,GPIO22
+LED_RL,1,LED + 2 kΩ,继电器指示
+J_PROG,1,1.27 mm 排针,USB D+ D− 与地，弱电侧
