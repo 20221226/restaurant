@@ -1,0 +1,27 @@
+Designator,Quantity,Part,Function
+U1,1,ESP32-S3-WROOM-1-N8,主控。金属外壳时改为 ESP32-S3-WROOM-1U-N8
+U2,1,74HCT595D,继电器移位寄存器。5 V 供电，认 3.3 V 输入
+Q1-Q8,8,AO3400A,继电器线圈低侧开关
+Q9,1,2N7002,GPIO14 到 595 OE# 的电平与故障安全
+Q10,1,AO3401A 或同等 P 沟道 MOSFET,12 V 反接保护
+U3,1,TPS54331,12 V 降到 5V_RELAY，按 2 A 设计
+U4,1,SY8089 3.3 V 版本或同等同步降压,5V_LOGIC 降到 3.3 V，至少 1 A
+OK1-OK8,8,EL817,干接点输入光耦
+K1-K8,8,SRD-05VDC-SL-C,原型继电器 5 V 线圈 10 A。正式板换爬电距离不小于 8 mm 的型号
+D1-D8,8,SS14,线圈续流
+D9-D10,2,SS34,USB 与 5V_RELAY 汇入 5V_LOGIC
+F1,1,2 A 自恢复保险丝,12 V 入口
+F2,1,1.5 A 自恢复保险丝,5V_RELAY
+TVS1,1,SMBJ 系列 12 V 轨 TVS,输入浪涌
+J_PWR,1,5.08 mm 2 位螺钉端子,12 V 输入
+J_RL1-J_RL8,8,5.08 mm 2 位螺钉端子,各路 COM 与 NO
+J_SW,4,3.81 mm 螺钉端子,8 路干接点，每路 2 针
+J_I2C,1,PH2.0 4 针,3.3 V、SDA、SCL、GND
+J_RADIO,1,2x5 2.54 mm 排针,Zigbee 或 Thread 协处理器，第一版可空贴
+J_UART,1,1x3 2.54 mm 排针,UART0 3.3 V 调试
+USB1,1,USB-C 16 针母座,下载。5 V 不进继电器电源
+SW_BOOT,1,轻触开关,GPIO0 对地
+SW_RST,1,轻触开关,EN 对地
+SW_USER,1,轻触开关,GPIO47 对地
+LED_ST,1,LED + 1 kΩ,GPIO48 状态
+LED_RL,8,LED + 2 kΩ,继电器线圈指示
